@@ -1,0 +1,5 @@
+warehouse_id,warehouse_name,backlog_rate,outbound_capacity,current_load
+WH_HZ,杭州仓,0.82,10000,9200
+WH_SH,上海仓,0.36,12000,5200
+WH_GZ,广州仓,0.68,9000,7400
+WH_BJ,北京冷链仓,0.76,5000,4500

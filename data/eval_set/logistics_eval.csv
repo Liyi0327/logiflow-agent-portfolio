@@ -1,0 +1,6 @@
+order_id,description,expected_issue_type
+OD202604180089,订单 OD202604180089 承诺今天18点送达但仍在杭州中转中心客户催单,delivery_delay_risk
+OD202604180122,订单 OD202604180122 仓库有库存但一直等待拣货无法出库,inventory_mismatch
+OD202604180233,订单 OD202604180233 物流轨迹几个小时没有更新客户投诉,tracking_stagnation
+OD202604180377,订单 OD202604180377 是生鲜冷链订单可能超时影响质量,cold_chain_timeout
+OD202604180521,订单 OD202604180521 显示地址异常需要联系客户确认,address_exception

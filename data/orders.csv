@@ -1,0 +1,6 @@
+order_id,user_id,sku_id,warehouse_id,carrier_id,route,promised_time,status,order_value,category
+OD202604180089,U1001,SKU100,WH_HZ,SF,杭州-上海,2026-04-18 18:00,in_transit,299,normal
+OD202604180122,U1002,SKU200,WH_HZ,YTO,杭州-上海,2026-04-18 20:00,pending_outbound,129,normal
+OD202604180233,U1003,SKU300,WH_GZ,ZTO,广州-深圳,2026-04-18 16:00,in_transit,89,normal
+OD202604180377,U1004,SKU400,WH_BJ,JD,北京-天津,2026-04-18 17:00,in_transit,188,cold_chain
+OD202604180521,U1005,SKU500,WH_SH,YD,上海-南京,2026-04-18 19:00,exception,56,normal

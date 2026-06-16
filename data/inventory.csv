@@ -1,0 +1,6 @@
+sku_id,warehouse_id,available_qty,locked_qty
+SKU100,WH_HZ,35,4
+SKU200,WH_HZ,120,88
+SKU300,WH_GZ,0,0
+SKU400,WH_BJ,18,3
+SKU500,WH_SH,60,1

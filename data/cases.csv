@@ -1,0 +1,8 @@
+case_id,issue_type,description,root_cause,solution
+CASE001,delivery_delay_risk,订单停留中转中心超过3小时且临近承诺送达时间,中转中心包裹积压,标记高优先级并通知承运商催派
+CASE002,warehouse_backlog,订单已创建出库单但长时间未拣货,仓库积压且拣货任务未分配,提升出库优先级并同步仓库班组
+CASE003,inventory_mismatch,系统显示有库存但订单无法出库,库存被异常锁定,释放锁定库存后重新下发出库单
+CASE004,tracking_stagnation,物流轨迹超过6小时未更新,承运商轨迹回传延迟,联系承运商补传轨迹并确认实物位置
+CASE005,cold_chain_timeout,冷链订单临近保鲜时限且仍在中转,冷链线路延迟,确认温控状态并准备补偿或补发方案
+CASE006,address_exception,订单到达分拨中心后提示地址异常,收件电话无法联系,联系客户确认地址并同步承运商
+CASE007,carrier_delay,同线路承运商近7日延迟率升高,承运商运力不足,临时切换备用承运商并记录SLA风险

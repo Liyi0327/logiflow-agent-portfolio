@@ -1,0 +1,6 @@
+carrier_id,carrier_name,route,promised_hours,recent_delay_rate
+SF,顺丰同城专线,杭州-上海,6,0.08
+YTO,圆通标准快,杭州-上海,8,0.21
+ZTO,中通快运,广州-深圳,6,0.12
+JD,京东冷链,北京-天津,5,0.18
+YD,韵达快递,上海-南京,8,0.16

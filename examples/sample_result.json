@@ -1,0 +1,205 @@
+{
+  "order_id": "OD202604180089",
+  "parsed_issue": {
+    "order_id": "OD202604180089",
+    "issue_type": "delivery_delay_risk",
+    "urgency": "high",
+    "raw_description": "订单 OD202604180089 承诺今天 18:00 前送达，但现在物流轨迹显示还在杭州中转中心，客户已经催单，请判断原因并给出处置方案。",
+    "customer_complaint": true
+  },
+  "steps": [
+    {
+      "name": "异常信息抽取",
+      "status": "done",
+      "detail": "{\"order_id\": \"OD202604180089\", \"issue_type\": \"delivery_delay_risk\", \"urgency\": \"high\", \"raw_description\": \"订单 OD202604180089 承诺今天 18:00 前送达，但现在物流轨迹显示还在杭州中转中心，客户已经催单，请判断原因并给出处置方案。\", \"customer_complaint\": true}"
+    },
+    {
+      "name": "Agent 任务规划",
+      "status": "done",
+      "detail": "查询订单基础信息 -> 查询物流轨迹 -> 查询库存与仓库负载 -> 查询承运商 SLA -> 检索 SOP / 赔付规则 / 历史案例 -> 诊断异常原因 -> 生成处置方案与客服回复 -> 校验证据完整性"
+    },
+    {
+      "name": "工具调用",
+      "status": "done",
+      "detail": "完成 6/6 个工具调用"
+    },
+    {
+      "name": "RAG 知识检索",
+      "status": "done",
+      "detail": "召回 5 条证据"
+    },
+    {
+      "name": "异常诊断",
+      "status": "done",
+      "detail": "中转中心包裹积压导致中转停留时间过长"
+    },
+    {
+      "name": "结果校验",
+      "status": "done",
+      "detail": "{\"pass\": true, \"problems\": [], \"successful_tools\": [\"query_order_info\", \"query_tracking_events\", \"query_inventory_status\", \"query_warehouse_load\", \"query_carrier_sla\", \"query_similar_cases\"], \"evidence_count\": 5, \"need_human_review\": true}"
+    },
+    {
+      "name": "报告生成",
+      "status": "done",
+      "detail": "已生成内部处置报告和客服回复"
+    }
+  ],
+  "tool_results": [
+    {
+      "tool_name": "query_order_info",
+      "success": true,
+      "data": {
+        "order_id": "OD202604180089",
+        "user_id": "U1001",
+        "sku_id": "SKU100",
+        "warehouse_id": "WH_HZ",
+        "carrier_id": "SF",
+        "route": "杭州-上海",
+        "promised_time": "2026-04-18 18:00",
+        "status": "in_transit",
+        "order_value": "299",
+        "category": "normal"
+      },
+      "message": ""
+    },
+    {
+      "tool_name": "query_tracking_events",
+      "success": true,
+      "data": {
+        "events": [
+          {
+            "order_id": "OD202604180089",
+            "time": "2026-04-18 09:20",
+            "location": "杭州仓",
+            "event": "已出库"
+          },
+          {
+            "order_id": "OD202604180089",
+            "time": "2026-04-18 12:40",
+            "location": "杭州中转中心",
+            "event": "运输中"
+          }
+        ]
+      },
+      "message": ""
+    },
+    {
+      "tool_name": "query_inventory_status",
+      "success": true,
+      "data": {
+        "sku_id": "SKU100",
+        "warehouse_id": "WH_HZ",
+        "available_qty": "35",
+        "locked_qty": "4"
+      },
+      "message": ""
+    },
+    {
+      "tool_name": "query_warehouse_load",
+      "success": true,
+      "data": {
+        "warehouse_id": "WH_HZ",
+        "warehouse_name": "杭州仓",
+        "backlog_rate": "0.82",
+        "outbound_capacity": "10000",
+        "current_load": "9200"
+      },
+      "message": ""
+    },
+    {
+      "tool_name": "query_carrier_sla",
+      "success": true,
+      "data": {
+        "carrier_id": "SF",
+        "carrier_name": "顺丰同城专线",
+        "route": "杭州-上海",
+        "promised_hours": "6",
+        "recent_delay_rate": "0.08"
+      },
+      "message": ""
+    },
+    {
+      "tool_name": "query_similar_cases",
+      "success": true,
+      "data": {
+        "cases": [
+          {
+            "case_id": "CASE001",
+            "issue_type": "delivery_delay_risk",
+            "description": "订单停留中转中心超过3小时且临近承诺送达时间",
+            "root_cause": "中转中心包裹积压",
+            "solution": "标记高优先级并通知承运商催派"
+          }
+        ]
+      },
+      "message": ""
+    }
+  ],
+  "retrieved_evidence": [
+    {
+      "source": "物流异常处理 SOP.md#chunk-2",
+      "content": "## 配送延迟风险\n当订单临近承诺送达时间但仍处于中转、运输或分拨节点时，应判断为配送延迟风险。运营人员应优先查询物流轨迹、当前节点、中转中心积压率、承运商 SLA 和历史延迟率。\n\n处理步骤：\n1. 将高价值或高客诉风险订单标记为高优先级。\n2. 联系承运商确认实物位置和预计离站时间。\n3. 若距离承诺时间不足 4 小时且仍未离开中转中心，应向客户发送延迟风险提醒。\n4. 若超过承诺时间仍未送达，应进入补偿或售后处理流程。",
+      "score": 11.6593
+    },
+    {
+      "source": "物流异常处理 SOP.md#chunk-1",
+      "content": "# 物流异常处理 SOP",
+      "score": 7.7653
+    },
+    {
+      "source": "延迟赔付规则.md#chunk-4",
+      "content": "## 客诉升级\n如果客户已经投诉或多次催单，应提升处理优先级。高风险订单需要人工复核，避免自动方案误判。",
+      "score": 6.7046
+    },
+    {
+      "source": "冷链异常处理规则.md#chunk-1",
+      "content": "# 冷链异常处理规则\n\n冷链和生鲜订单需要关注温控、运输时长和商品保鲜时限。当冷链订单临近承诺时间仍停留在中转节点时，应立即确认温控记录和预计到达时间。\n\n如果冷链订单超出保鲜时限，客服应优先提供补发或退款方案。运营侧需要记录承运商线路风险，并复盘是否需要调整冷链线路。",
+      "score": 5.949
+    },
+    {
+      "source": "物流异常处理 SOP.md#chunk-5",
+      "content": "## 物流轨迹停滞\n当物流轨迹超过 4 小时未更新，应联系承运商确认实物位置。如果超过 6 小时仍未更新，应将订单升级为异常件排查。",
+      "score": 5.9456
+    }
+  ],
+  "diagnosis": {
+    "issue_type": "delivery_delay_risk",
+    "risk_level": "high",
+    "root_cause": "中转中心包裹积压导致中转停留时间过长",
+    "confidence": 0.92,
+    "need_human_review": true
+  },
+  "actions": [
+    {
+      "action": "标记订单为高优先级，立即联系顺丰承运商确认实物位置并催派",
+      "owner": "物流运营",
+      "priority": "high"
+    },
+    {
+      "action": "向客户发送延迟风险提醒，主动致歉并提供预计送达时间更新或补偿方案",
+      "owner": "客服",
+      "priority": "high"
+    },
+    {
+      "action": "若超过承诺时间18:00仍未送达，启动补偿流程，按规则赔付客户",
+      "owner": "售后服务",
+      "priority": "medium"
+    }
+  ],
+  "customer_reply": "尊敬的客户，非常抱歉给您带来不便。我们已注意到您的订单OD202604180089在运输途中稍有延迟，目前正在紧急联系承运商优先处理，预计将尽快为您配送。我们会持续跟进并及时向您更新物流状态。感谢您的理解与支持！",
+  "internal_report": "# 物流异常处置报告\n\n## 订单信息\n- 订单号：OD202604180089\n- 异常类型：delivery_delay_risk\n- 风险等级：high\n- 订单状态：in_transit\n- 当前节点：杭州中转中心\n- 承运商：SF\n- 线路：杭州-上海\n\n## 诊断结论\n中转中心包裹积压导致中转停留时间过长\n\n诊断置信度：0.92\n\n## 建议动作\n1. [high] 标记订单为高优先级，立即联系顺丰承运商确认实物位置并催派（负责人：物流运营）\n2. [high] 向客户发送延迟风险提醒，主动致歉并提供预计送达时间更新或补偿方案（负责人：客服）\n3. [medium] 若超过承诺时间18:00仍未送达，启动补偿流程，按规则赔付客户（负责人：售后服务）\n\n## 客服回复建议\n尊敬的客户，非常抱歉给您带来不便。我们已注意到您的订单OD202604180089在运输途中稍有延迟，目前正在紧急联系承运商优先处理，预计将尽快为您配送。我们会持续跟进并及时向您更新物流状态。感谢您的理解与支持！\n\n## 关键证据\n- 物流异常处理 SOP.md#chunk-2: ## 配送延迟风险 当订单临近承诺送达时间但仍处于中转、运输或分拨节点时，应判断为配送延迟风险。运营人员应优先查询物流轨迹、当前节点、中转中心积压率、承运商 SLA 和历史延迟率。  处理步骤： 1. 将高价值或高客诉风险订单标记为高优先级...\n- 物流异常处理 SOP.md#chunk-1: # 物流异常处理 SOP...\n- 延迟赔付规则.md#chunk-4: ## 客诉升级 如果客户已经投诉或多次催单，应提升处理优先级。高风险订单需要人工复核，避免自动方案误判。...\n- 冷链异常处理规则.md#chunk-1: # 冷链异常处理规则  冷链和生鲜订单需要关注温控、运输时长和商品保鲜时限。当冷链订单临近承诺时间仍停留在中转节点时，应立即确认温控记录和预计到达时间。  如果冷链订单超出保鲜时限，客服应优先提供补发或退款方案。运营侧需要记录承运商线路风险...\n- 物流异常处理 SOP.md#chunk-5: ## 物流轨迹停滞 当物流轨迹超过 4 小时未更新，应联系承运商确认实物位置。如果超过 6 小时仍未更新，应将订单升级为异常件排查。...\n",
+  "validation": {
+    "pass": true,
+    "problems": [],
+    "successful_tools": [
+      "query_order_info",
+      "query_tracking_events",
+      "query_inventory_status",
+      "query_warehouse_load",
+      "query_carrier_sla",
+      "query_similar_cases"
+    ],
+    "evidence_count": 5,
+    "need_human_review": true
+  }
+}
